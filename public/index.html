@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <title>NoteNest</title>
+</head>
+
+<body class="bg-gray-100 text-black min-h-screen">
+
+<!-- ================= AUTH BOX ================= -->
+<div id="authBox" class="fixed inset-0 bg-black/70 flex items-center justify-center z-50">
+
+  <div class="bg-white p-6 rounded-xl w-80">
+
+    <h2 id="authTitle" class="text-xl font-bold mb-3">Login</h2>
+
+    <input id="name" placeholder="Name" class="w-full p-2 border mb-2 hidden">
+    <input id="email" placeholder="Email" class="w-full p-2 border mb-2">
+    <input id="password" type="password" placeholder="Password" class="w-full p-2 border mb-3">
+    <input
+  id="otp"
+  type="text"
+  placeholder="Enter OTP"
+  class="w-full p-2 border mb-3 hidden">
+
+<button
+  id="verifyBtn"
+  class="bg-green-600 text-white w-full p-2 rounded mb-2 hidden">
+  Verify OTP
+</button>
+
+<p id="forgotPassword"
+   class="text-blue-600 text-sm cursor-pointer text-right mb-3">
+    Forgot Password?
+</p>
+    <button id="authBtn" class="bg-blue-600 text-white w-full p-2 rounded">
+      Login
+    </button>
+
+    <p id="toggleAuth" class="text-sm mt-2 text-center cursor-pointer">
+      No account? Signup
+    </p>
+
+  </div>
+</div>
+
+<!-- ================= HEADER ================= -->
+<div class="max-w-5xl mx-auto mt-5 px-5 flex justify-between items-center">
+
+    <div class="flex items-center gap-3">
+
+        <img
+            id="profileAvatar"
+            src="/avatars/avatar1.jpg"
+            class="w-12 h-12 rounded-full border-2 border-blue-500 cursor-pointer object-cover">
+
+        <h2 id="userText" class="text-lg font-bold"></h2>
+
+    </div>
+
+    <button
+        id="logoutBtn"
+        class="bg-red-500 text-white px-3 py-1 rounded">
+        Logout
+    </button>
+
+</div>
+<!-- ================= MAIN APP ================= -->
+<div class="max-w-5xl mx-auto mt-6 p-5">
+
+  <h1 class="text-5xl font-extrabold text-center mb-10 text-gray-800">
+    📝 NoteNest
+  </h1>
+
+  <!-- FORM -->
+  <div class="bg-white/80 backdrop-blur p-6 rounded-2xl shadow-xl border">
+
+    <input
+      id="title"
+      class="w-full p-3 border rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-400 bg-white text-black"
+      type="text"
+      placeholder="Enter Title">
+
+    <textarea
+      id="description"
+      class="w-full p-3 border rounded-xl h-32 mt-3 focus:outline-none focus:ring-2 focus:ring-blue-400 bg-white text-black"
+      placeholder="Write your note..."></textarea>
+
+    <button
+      id="saveBtn"
+      class="bg-blue-600 hover:bg-blue-700 transition text-white px-6 py-3 rounded-xl mt-4">
+
+      Save Note
+
+    </button>
+
+  </div>
+
+  <!-- SEARCH -->
+  <input
+    id="search"
+    placeholder="Search notes..."
+    class="w-full p-3 border rounded-xl mb-5 mt-6">
+
+  <!-- NOTES -->
+  <div id="notesContainer" class="grid grid-cols-3 gap-5 mt-10"></div>
+
+</div>
+
+<!-- ================= MODAL ================= -->
+<div id="modal" class="hidden fixed inset-0 bg-black/70 flex items-center justify-center z-[9999]">
+
+  <div class="bg-white w-[90%] max-w-3xl p-6 rounded-2xl relative">
+
+    <button id="closeModal" class="absolute top-3 right-4 text-2xl font-bold">
+      ✖
+    </button>
+
+    <h2 id="modalTitle" class="text-3xl font-bold mb-4"></h2>
+    <p id="modalDesc" class="text-gray-700 whitespace-pre-line text-lg"></p>
+
+  </div>
+
+</div>
+
+<div id="avatarModal" class="hidden fixed inset-0 bg-black/60 flex items-center justify-center z-50">
+
+    <div class="bg-white p-6 rounded-xl">
+
+        <h2 class="text-2xl font-bold mb-5 text-center">
+            Choose Avatar
+        </h2>
+
+        <div id="avatarGrid" class="grid grid-cols-4 gap-4">
+
+            <img src="/avatars/avatar1.jpg" class="avatar w-20 h-20 rounded-full cursor-pointer border-2" data-avatar="avatar1.jpg">
+            <img src="/avatars/avatar2.jpg" class="avatar w-20 h-20 rounded-full cursor-pointer border-2" data-avatar="avatar2.jpg">
+            <img src="/avatars/avatar3.jpg" class="avatar w-20 h-20 rounded-full cursor-pointer border-2" data-avatar="avatar3.jpg">
+            <img src="/avatars/avatar4.jpg" class="avatar w-20 h-20 rounded-full cursor-pointer border-2" data-avatar="avatar4.jpg">
+            <img src="/avatars/avatar5.jpg" class="avatar w-20 h-20 rounded-full cursor-pointer border-2" data-avatar="avatar5.jpg">
+            <img src="/avatars/avatar6.jpg" class="avatar w-20 h-20 rounded-full cursor-pointer border-2" data-avatar="avatar6.jpg">
+            <img src="/avatars/avatar7.jpg" class="avatar w-20 h-20 rounded-full cursor-pointer border-2" data-avatar="avatar7.jpg">
+            <img src="/avatars/avatar8.jpg" class="avatar w-20 h-20 rounded-full cursor-pointer border-2" data-avatar="avatar8.jpg">
+
+            </div>
+
+    </div>
+
+</div>
+
+<div id="forgotModal"
+     class="hidden fixed inset-0 bg-black/60 flex items-center justify-center z-50">
+
+    <div class="bg-white rounded-xl p-6 w-96 shadow-xl">
+
+        <h2 class="text-2xl font-bold mb-5 text-center">
+            Reset Password
+        </h2>
+
+        <input
+            id="forgotEmail"
+            type="email"
+            placeholder="Enter your email"
+            class="w-full border p-3 rounded-lg mb-3">
+
+        <input
+            id="resetOtp"
+            type="text"
+            placeholder="Enter OTP"
+            class="w-full border p-3 rounded-lg mb-3 hidden">
+
+        <input
+            id="newPassword"
+            type="password"
+            placeholder="New Password"
+            class="w-full border p-3 rounded-lg mb-4 hidden">
+
+        <button
+            id="sendResetOtp"
+            class="w-full bg-blue-600 text-white p-3 rounded-lg hover:bg-blue-700">
+
+            Send OTP
+
+        </button>
+
+        <button
+            id="verifyResetOtp"
+            class="w-full bg-green-600 text-white p-3 rounded-lg mt-3 hidden">
+
+            Verify OTP
+
+        </button>
+
+        <button
+            id="resetPasswordBtn"
+            class="w-full bg-purple-600 text-white p-3 rounded-lg mt-3 hidden">
+
+            Reset Password
+
+        </button>
+
+    </div>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
